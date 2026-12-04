@@ -7,7 +7,8 @@ Dashboard de los torneos de fútbol de **Lolo** y **Fede**. Misma línea visual 
 
 ```
 Estadisticas-Futbol/
-├── index.html                  # Login + tabs (una por jugador del JSON)
+├── index.html                  # Vista clásica: login + tabs (una por jugador del JSON)
+├── interactivo.html            # Vista interactiva: canchas en 3D, podio, evolución, línea de tiempo, búsqueda y filtros cruzados
 ├── css/                        # styles.css · admin.css (login/modal) · theme.css (claro/oscuro)
 ├── js/
 │   ├── theme.js                # Tema claro/oscuro
@@ -18,6 +19,18 @@ Estadisticas-Futbol/
 └── apps-script/
     └── Exportar-Torneos-JSON.gs  # Script para el Google Sheet que genera el JSON
 ```
+
+## ✨ Vista interactiva
+
+Botón **✨ Vista interactiva** arriba a la derecha en `index.html` → abre `interactivo.html`; desde ahí, **📊 Vista clásica** vuelve al dashboard original. Comparten login (la sesión de Supabase se reutiliza, no hay que volver a ingresar) y la misma fuente de datos (`data/torneos.json`), así que **no hay nada extra que actualizar**. La vista clásica no cambió.
+
+- **Pestañas por jugador** (Lolo, Fede…): se arman solas desde `jugadores` del JSON.
+- **Canchas / Desde arriba**: cada cancha es un *torneo*, un *equipo* o una *categoría* (se elige arriba de la escena). La altura es la cantidad de torneos y el color el % de podios; el pulso marca el último torneo jugado.
+- **Podio**: un bloque por torneo, la altura es hasta dónde llegó (campeón, subcampeón, semis…).
+- **Evolución**: % de podios acumulado torneo a torneo, con los títulos y subcampeonatos marcados.
+- **Línea de tiempo** (un cuadradito por torneo), **búsqueda**, **"Para revisar ahora"** y panel de detalle con el cuadro del torneo. Todo se cruza con los filtros (Año, Categoría, Puesto, Últimos N).
+- Los torneos sin `puesto` se ven como *en curso* (cuadradito punteado) y no entran en KPIs ni gráficos, igual que en la vista clásica.
+- Es solo-oscuro (no usa el botón de tema) y solo lectura.
 
 ## 🔄 Flujo de actualización
 

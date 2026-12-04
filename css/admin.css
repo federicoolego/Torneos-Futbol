@@ -304,3 +304,23 @@ html.auth-pending #wa-share { display: none !important; }
 html.auth-checking .auth-gate-checking { display: block; }
 html.auth-checking .auth-gate-form { display: none; }
 .auth-gate .admin-actions .admin-btn { width: 100%; }
+
+/* ===== Link a la vista interactiva (topbar de index.html) ===== */
+.nav-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 14px;
+  background: var(--panel);
+  color: var(--accent);
+  border: 1px solid var(--accent);
+  border-radius: 999px;
+  font-family: var(--font-body);
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background 0.15s, color 0.15s;
+}
+.nav-link:hover { background: var(--panel-2); color: var(--text); }
+.nav-link-icon { font-size: 15px; line-height: 1; }
+@media (max-width: 640px) { .nav-link-label { display: none; } }
